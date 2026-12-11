@@ -1,0 +1,16 @@
+{
+  "name": "clawhunt-3141-lead-detail-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "线索详情页（/sales/leads/{id}）可点击静态 HTML 原型：跟进记录、带看安排、阶段推进限制",
+  "scripts": {
+    "test": "node --test tests/",
+    "test:static": "node --test tests/static.test.mjs",
+    "test:ui": "node --test tests/interaction.test.mjs",
+    "evidence": "node --test tests/ && node scripts/record-invalid.mjs && node scripts/shoot.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.65.2"
+  }
+}

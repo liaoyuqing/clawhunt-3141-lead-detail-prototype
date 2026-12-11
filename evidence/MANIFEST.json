@@ -1,0 +1,125 @@
+{
+  "generatedAt": "2026-12-11T13:17:54.401Z",
+  "files": [
+    {
+      "file": "evidence/AC1-detail-stages.png",
+      "bytes": 11859,
+      "sha256": "2b043309d8fc778cde4e4b8c42d5399f7cde8cfb72fdf7aa295cca5c2ec1ace6",
+      "description": "AC1 局部：阶段进度条 1440px 宽裁切，可见 5 个阶段名与当前阶段高亮环",
+      "width": 1440,
+      "height": 131
+    },
+    {
+      "file": "evidence/AC1-progress-bar.png",
+      "bytes": 179300,
+      "sha256": "70b5849df06145b6c75dec1defedea8c31edf1bf62fcc0d0ef2460eb2806e392",
+      "description": "AC1 整页：5 阶段进度条齐全，第 2 阶段「已联系」蓝色高亮（当前阶段），已过阶段打勾",
+      "width": 1440,
+      "height": 1661
+    },
+    {
+      "file": "evidence/AC2-detail-actionbar.png",
+      "bytes": 14238,
+      "sha256": "0537752fe0c152b5fb9dac15e9302a1f1ae03e0c09a1e819196777db8b637441",
+      "description": "AC2 局部：操作区 1440px 宽裁切，置灰按钮 + 原因条特写",
+      "width": 1440,
+      "height": 170
+    },
+    {
+      "file": "evidence/AC2-disabled-advance.png",
+      "bytes": 160119,
+      "sha256": "38f09625d4229e2e5a7db0504dd33c9e44b539e92214dfb8145e90b3917f8d1e",
+      "description": "AC2 整页：未录跟进时「推进到「已联系」」按钮置灰，按钮下方原因条与右侧校验项同时给出原因",
+      "width": 1440,
+      "height": 1610
+    },
+    {
+      "file": "evidence/AC3-a-invalid-reasons.png",
+      "bytes": 106757,
+      "sha256": "be6d02081e99ca73efb7ced276de4c245a700db177448fa2607c86795f91ad67",
+      "description": "AC3 步骤 1：点「标记无效」后弹窗，4 个原因（无需求/预算不符/已选竞品/联系不上）全部可见，均未选中",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "evidence/AC3-b-required-error.png",
+      "bytes": 109268,
+      "sha256": "d0c8160032d3ca46d68ce07d3487997d3d9da789a33895f5123381c20772d061",
+      "description": "AC3 步骤 2：未选原因直接点「确认标记无效」，弹窗内红条提示「请先选择无效原因（必选 1 项）」，操作未生效",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "evidence/AC3-c-marked-invalid.png",
+      "bytes": 190193,
+      "sha256": "7f42aa5762c0ec0583142527f278f2facdeedd6beb198ed54d3da89ac217da65",
+      "description": "AC3 步骤 3：选中「预算不符」并确认后，状态标签变「已标记无效」，推进按钮置灰",
+      "width": 1440,
+      "height": 1704
+    },
+    {
+      "file": "evidence/AC3-invalid-reasons.gif",
+      "bytes": 744440,
+      "sha256": "e2052f476114b44a127ad036bc8d5ab0cd0529ac55da51a1232ae003ef86a5bb",
+      "description": "AC3 录屏的 GIF 预览版（800 宽，8fps）",
+      "width": 800,
+      "height": 500,
+      "duration": 8.88,
+      "frames": 71
+    },
+    {
+      "file": "evidence/AC3-invalid-reasons.mp4",
+      "bytes": 388129,
+      "sha256": "5c244585a6fac67eaae1f39efa547b57634f891980dc2a99131f3e0e68c748ca",
+      "description": "AC3 录屏（8.8 秒，1440x900，H.264）：标记无效弹窗 → 未选原因被拦截 → 选择原因后生效的完整交互",
+      "width": 1440,
+      "height": 900,
+      "duration": 8.84,
+      "frames": 221
+    },
+    {
+      "file": "evidence/AC4-a-empty-followups.png",
+      "bytes": 160119,
+      "sha256": "38f09625d4229e2e5a7db0504dd33c9e44b539e92214dfb8145e90b3917f8d1e",
+      "description": "AC4 状态 A 画板帧：跟进记录区空态「还没有跟进记录」+ 录入第一条跟进按钮（与 AC2 为同一页面状态的整页帧）",
+      "width": 1440,
+      "height": 1610
+    },
+    {
+      "file": "evidence/AC4-b-viewing-unscheduled.png",
+      "bytes": 177082,
+      "sha256": "b508bd40b7a4ce5e5b9db693763ef65f530fe3518bb606fe89fb6256a553b054",
+      "description": "AC4 状态 B 画板帧：带看安排卡片空态「带看未安排」，表单隐藏，带看未安排标签",
+      "width": 1440,
+      "height": 1605
+    },
+    {
+      "file": "evidence/AC4-c-save-failure.png",
+      "bytes": 186967,
+      "sha256": "9c2b566f456007c8c42ac20c27782419f9138fbc163344a100785d4a8e254b46",
+      "description": "AC4 状态 C 画板帧：保存失败红条（REQ-7f3a91c2）+ 已填内容保留",
+      "width": 1440,
+      "height": 1696
+    },
+    {
+      "file": "evidence/AC4-states-artboard.png",
+      "bytes": 340076,
+      "sha256": "c70de0229242b6d8b752276bc3d42a012fef641bc115b2f4cd93d00d52415f0d",
+      "description": "AC4 三状态并排画板：A 无跟进空态 / B 带看未安排 / C 保存失败，各一帧",
+      "width": 2320,
+      "height": 1000
+    },
+    {
+      "file": "evidence/ac-states.log",
+      "bytes": 2928,
+      "sha256": "64da1bc9622e80e7ba6ca274c0a2dbe34db0c480b456f9642d36ad3d12ac606f",
+      "description": "逐条状态断言的机器可读日志（AC / 状态项 / 期望值 / 实测值 / PASS / 证据文件）"
+    },
+    {
+      "file": "evidence/tests.log",
+      "bytes": 1014,
+      "sha256": "8daf5d499c575acbe91c923d0997964b3af535adaf66adb699888ba6223ed04a",
+      "description": "npm test 的真实输出（静态 8 例 + 交互 7 例）"
+    }
+  ]
+}

@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>线索详情 LD-2026-0918 · 会员空间平台销售工作台（虚构示例原型）</title>
+<style>
+:root{--brand:#0052d9;--brand-weak:#e8f0ff;--bg:#f2f4f8;--card:#fff;--line:#e2e6ec;--text:#1d2129;--muted:#69707c;--ok:#2ba471;--warn:#d9770b;--danger:#d54941;--radius:10px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font:14px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+button{font-family:inherit}
+a{color:var(--brand);text-decoration:none}
+.statebar{background:#1d2129;color:#c9d1d9;font-size:12px;padding:6px 18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #2b323c}
+.statebar b{color:#fff;font-weight:600;letter-spacing:.3px}
+.statebar .sb-note{color:#8b949e}
+.sb-btn{background:#2b323c;color:#d7dde5;border:1px solid #3a434f;border-radius:999px;padding:3px 11px;font-size:12px;cursor:pointer}
+.sb-btn:hover{border-color:#5a6674}
+.sb-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.sb-now{margin-left:auto;color:#9fb4d6}
+.topbar{background:var(--card);border-bottom:1px solid var(--line);height:56px;display:flex;align-items:center;padding:0 24px;gap:16px}
+.logo{font-weight:700;letter-spacing:.5px;color:var(--brand);font-size:16px}
+.logo span{color:var(--muted);font-weight:400;font-size:12px;margin-left:8px}
+.crumb{color:var(--muted);font-size:13px}
+.crumb b{color:var(--text);font-weight:600}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:13px}
+.avatar{width:28px;height:28px;border-radius:50%;background:var(--brand-weak);color:var(--brand);display:grid;place-items:center;font-weight:600;font-size:12px}
+.page{max-width:1440px;margin:0 auto;padding:18px 24px 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.card + .card{margin-top:16px}
+.card-hd{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.card-hd h2{margin:0;font-size:15px;font-weight:600;letter-spacing:.2px}
+.card-hd .sub{color:var(--muted);font-size:12px}
+.card-hd .hd-right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:4px;border-radius:4px;padding:1px 7px;font-size:12px;background:#f0f2f5;color:var(--muted);border:1px solid var(--line)}
+.tag-fiction{background:#fff7e6;border-color:#ffd591;color:#a15c00}
+.tag-ok{background:#e8f8f1;border-color:#b7e6cf;color:#1f7a55}
+.tag-warn{background:#fff4e8;border-color:#f7d3a3;color:#a1530a}
+.tag-danger{background:#fdeceb;border-color:#f5c2bf;color:#b3261e}
+.tag-brand{background:var(--brand-weak);border-color:#b6d0fb;color:#0b47b0}
+.lead-head{display:flex;align-items:flex-start;gap:18px;padding:20px 22px}
+.lead-title{font-size:22px;font-weight:700;letter-spacing:.3px;margin:0;display:flex;align-items:center;gap:10px}
+.lead-id{color:var(--muted);font-size:12px;margin-top:4px;letter-spacing:.4px}
+.lead-meta{display:grid;grid-template-columns:repeat(4,minmax(150px,1fr));gap:14px;margin-top:16px;max-width:820px}
+.meta-item{background:#f8fafc;border:1px solid #edf0f5;border-radius:8px;padding:8px 12px}
+.meta-item .k{color:var(--muted);font-size:12px;display:flex;align-items:center;gap:5px}
+.meta-item .v{font-weight:600;margin-top:2px;font-size:14px}
+.meta-item .v small{font-weight:400;color:var(--muted);margin-left:4px}
+.countdown{font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.countdown.warn{color:var(--warn)}
+.countdown.danger{color:var(--danger)}
+.head-actions{margin-left:auto;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.stages{display:flex;align-items:flex-start;padding:20px 22px 14px;gap:0}
+.stage{flex:1;position:relative;padding-right:8px}
+.stage .dot-row{display:flex;align-items:center}
+.stage .dot{width:26px;height:26px;border-radius:50%;border:2px solid #cdd3dc;background:#fff;color:#9aa3af;display:grid;place-items:center;font-size:12px;font-weight:700;flex:0 0 auto;z-index:1}
+.stage .line{flex:1;height:2px;background:#e5e9ef;margin-left:2px}
+.stage:last-child .line{display:none}
+.stage .stage-name{margin-top:8px;font-size:13px;color:var(--muted);font-weight:500}
+.stage .stage-time{font-size:11px;color:#9aa3af;margin-top:2px;font-variant-numeric:tabular-nums}
+.stage.done .dot{background:#e8f8f1;border-color:var(--ok);color:var(--ok)}
+.stage.done .line{background:#9fd9bd}
+.stage.done .stage-name{color:#41505f}
+.stage.current .dot{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 0 0 4px rgba(0,82,217,.14)}
+.stage.current .stage-name{color:var(--brand);font-weight:700}
+.stage.current .stage-time{color:var(--brand)}
+.stage.invalid .dot{background:#fdeceb;border-color:var(--danger);color:var(--danger)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 396px;gap:16px;margin-top:16px;align-items:start}
+.col-side{display:flex;flex-direction:column;gap:16px}
+.col-side .card{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 14px;border-radius:6px;border:1px solid #d5dae2;background:#fff;color:var(--text);font-size:13px;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover:not(:disabled){border-color:#aeb7c4;background:#fafbfc}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.btn-primary:hover:not(:disabled){background:#0043b3;border-color:#0043b3}
+.btn-danger{color:var(--danger);border-color:#f0c2bf}
+.btn-danger:hover:not(:disabled){background:#fdf3f2;border-color:#e59c98}
+.btn:disabled,.btn[aria-disabled="true"]{cursor:not-allowed;background:#f2f4f7;border-color:#e2e6ec;color:#a3abb5}
+.btn-sm{height:28px;padding:0 10px;font-size:12px;border-radius:5px}
+.gate-hint{display:flex;gap:6px;align-items:flex-start;color:#a1530a;background:#fff8ee;border:1px solid #f7dcb4;border-radius:6px;padding:7px 10px;font-size:12px;margin-top:8px;max-width:520px}
+.gate-hint.blocked{color:#b3261e;background:#fdf0ef;border-color:#f3cbc8}
+.gate-hint .ico{font-weight:700}
+.hint-soft{color:var(--muted);font-size:12px;margin-top:6px}
+.action-stack{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.action-stack .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.spacer{flex:1}
+.follow-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.fu{display:grid;grid-template-columns:64px 1fr;gap:12px}
+.fu .way{height:24px;border-radius:5px;font-size:12px;font-weight:600;display:grid;place-items:center;border:1px solid}
+.way.phone{background:#eef4ff;border-color:#c3d6fb;color:#1c4fb8}
+.way.wechat{background:#e9f8ef;border-color:#b9e5cb;color:#1d7a4d}
+.way.meet{background:#f3eeff;border-color:#d6c9f8;color:#5b3bb8}
+.way.show{background:#fff3e4;border-color:#f6d6ab;color:#a05a0a}
+.fu .body{border-left:2px solid #eef1f6;padding-left:12px;padding-bottom:10px}
+.fu:last-child .body{border-left-color:#fff}
+.fu .when{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;display:flex;gap:10px;align-items:center}
+.fu .content{margin:4px 0 6px;color:#2b3441;white-space:pre-wrap}
+.fu .next{font-size:12px;color:var(--muted);display:inline-flex;gap:6px;align-items:center;background:#f7f9fc;border:1px dashed #dde3ec;border-radius:5px;padding:2px 8px}
+.empty{border:1px dashed #d5dbe4;border-radius:8px;padding:26px 20px;text-align:center;color:var(--muted);background:#fbfcfe}
+.empty .ico{width:44px;height:44px;border-radius:50%;background:#eef2f8;color:#9aa6b6;display:grid;place-items:center;margin:0 auto 10px;font-size:20px}
+.empty h3{margin:0 0 4px;font-size:14px;color:#414b58;font-weight:600}
+.empty p{margin:0 0 12px;font-size:12px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:12px;color:#4b5563;font-weight:600}
+.field label .req{color:var(--danger);margin-left:3px}
+input[type="text"],input[type="datetime-local"],select,textarea{width:100%;border:1px solid #d5dae2;border-radius:6px;padding:7px 10px;font:inherit;font-size:13px;background:#fff;color:var(--text);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 2px rgba(0,82,217,.12)}
+textarea{min-height:74px;resize:vertical}
+.form-foot{display:flex;align-items:center;gap:10px;margin-top:12px}
+.form-foot .err{color:var(--danger);font-size:12px}
+.divider{height:1px;background:var(--line);margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #eef1f6}
+th{color:var(--muted);font-weight:600;font-size:12px;background:#fafbfc}
+th:first-child,td:first-child{padding-left:12px}
+td.num{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.q-no{font-variant-numeric:tabular-nums;color:#2b3441;font-weight:600}
+.viewing-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.radio-row{display:flex;gap:8px;flex-wrap:wrap}
+.radio-pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #d5dae2;border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer;background:#fff}
+.radio-pill input{accent-color:var(--brand);margin:0}
+.radio-pill.checked{border-color:var(--brand);background:var(--brand-weak);color:#0b47b0;font-weight:600}
+.kv{display:grid;grid-template-columns:78px 1fr;gap:8px 10px;font-size:13px}
+.kv .k{color:var(--muted)}
+.gate-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13px}
+.gate-list li{display:flex;gap:8px;align-items:flex-start}
+.gate-list .mark{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;flex:0 0 auto;margin-top:1px}
+.gate-list .mark.ok{background:#e8f8f1;color:#1f7a55}
+.gate-list .mark.no{background:#fdf0ef;color:#b3261e}
+.gate-list .txt{color:#2b3441}
+.gate-list .gate-why{color:var(--muted);font-size:12px}
+#modalRoot{position:fixed;inset:0;z-index:60;display:none}
+#modalRoot.open{display:block}
+.modal-mask{position:absolute;inset:0;background:rgba(17,24,39,.45);display:grid;place-items:center;padding:24px}
+.modal{background:#fff;border-radius:12px;width:520px;max-width:100%;box-shadow:0 18px 50px rgba(15,23,42,.28);overflow:hidden;animation:pop .16s ease-out}
+@keyframes pop{from{transform:translateY(6px) scale(.99);opacity:.4}to{transform:none;opacity:1}}
+.modal-hd{padding:16px 20px 6px;font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.modal-bd{padding:6px 20px 4px;font-size:13px;color:#3c4655}
+.modal-ft{padding:14px 20px 18px;display:flex;justify-content:flex-end;gap:10px}
+.reason-list{display:flex;flex-direction:column;gap:8px;margin:12px 0 4px}
+.reason{border:1px solid #d5dae2;border-radius:8px;padding:9px 12px;display:flex;gap:9px;align-items:flex-start;cursor:pointer;background:#fff}
+.reason:hover{border-color:#a9b6c6;background:#fafcff}
+.reason.checked{border-color:var(--brand);background:#f2f7ff;box-shadow:0 0 0 2px rgba(0,82,217,.10)}
+.reason input{accent-color:var(--brand);margin-top:3px}
+.reason .r-t{font-weight:600}
+.reason .r-d{color:var(--muted);font-size:12px}
+.modal-err{display:none;margin-top:8px;color:var(--danger);font-size:12px;background:#fdf0ef;border:1px solid #f3cbc8;border-radius:6px;padding:6px 10px}
+.modal-err.show{display:block}
+.shake{animation:shake .25s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.toasts{position:fixed;left:50%;transform:translateX(-50%);top:14px;z-index:80;display:flex;flex-direction:column;gap:8px;align-items:center}
+.toast{background:#1d2129;color:#fff;padding:9px 16px;border-radius:8px;font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.22);display:flex;gap:8px;align-items:center}
+.toast.ok{background:#1f7a55}
+.toast.err{background:#b3261e}
+.loading-veil{position:fixed;inset:0;background:rgba(242,244,248,.82);z-index:50;display:grid;place-items:center}
+.loading-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 34px;box-shadow:0 12px 40px rgba(15,23,42,.12);display:flex;gap:14px;align-items:center}
+.spinner{width:26px;height:26px;border-radius:50%;border:3px solid #dbe4f5;border-top-color:var(--brand);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.skeleton{height:10px;border-radius:5px;background:linear-gradient(90deg,#eef1f6 25%,#f7f9fc 37%,#eef1f6 63%);background-size:400% 100%;animation:sk 1.2s ease infinite}
+@keyframes sk{from{background-position:100% 0}to{background-position:0 0}}
+.err-page{max-width:820px;margin:64px auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:34px 38px;text-align:center;box-shadow:0 6px 24px rgba(15,23,42,.06)}
+.err-page .code{display:inline-block;background:#fdf0ef;color:#b3261e;border:1px solid #f3cbc8;border-radius:6px;padding:2px 10px;font-size:12px;font-variant-numeric:tabular-nums}
+.err-page h2{margin:14px 0 6px;font-size:20px}
+.err-page p{color:var(--muted);margin:0 auto 18px;max-width:520px}
+.err-detail{font-family:ui-monospace,Consolas,monospace;font-size:12px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:10px 14px;text-align:left;color:#4b5563;margin:0 auto 20px;max-width:560px;white-space:pre-wrap}
+.foot-note{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
+.hidden{display:none !important}
+.artboard{display:flex;gap:20px;padding:22px;background:#e9edf3;align-items:flex-start}
+.frame{background:#fff;border:1px solid #c9d2de;border-radius:10px;overflow:hidden;box-shadow:0 10px 24px rgba(15,23,42,.10)}
+.frame-hd{background:#1d2129;color:#fff;font-size:13px;padding:7px 12px;display:flex;justify-content:space-between}
+.frame-hd span{color:#9fb4d6;font-size:12px}
+iframe{border:0;display:block;background:#f2f4f8}
+</style>
+</head>
+<body>
+<div class="statebar" id="statebar">
+  <b>原型状态台</b>
+  <span class="sb-note">切换后可截图 / 也可用 ?state= 深链</span>
+  <button class="sb-btn" data-state="normal" aria-pressed="true">正常（已联系）</button>
+  <button class="sb-btn" data-state="empty" aria-pressed="false">无跟进记录空态</button>
+  <button class="sb-btn" data-state="viewing_none" aria-pressed="false">带看未安排</button>
+  <button class="sb-btn" data-state="loading" aria-pressed="false">加载中</button>
+  <button class="sb-btn" data-state="savefail" aria-pressed="false">保存失败</button>
+  <button class="sb-btn" data-state="error" aria-pressed="false">页面报错</button>
+  <span class="sb-now" id="sbNow">当前：正常（已联系）</span>
+</div>
+<header class="topbar">
+  <div class="logo">会员空间平台<span>销售工作台 · 原型 v1</span></div>
+  <div class="crumb">销售管理 / 线索池 / <b>线索详情</b></div>
+  <div class="topbar-right">
+    <span>示例数据 · 全部虚构</span>
+    <span>数据同步 12 秒前</span>
+    <div class="avatar">林</div>
+  </div>
+</header>
+
+<main class="page" id="pageRoot" aria-busy="false">
+  <section class="lead-head card">
+    <div style="min-width:0">
+      <h1 class="lead-title" id="leadName">青禾云创<small class="tag tag-fiction" style="font-size:12px;font-weight:600">虚构示例</small></h1>
+      <div class="lead-id">线索编号 <span id="leadCode">LD-2026-0918</span> · 创建于 2026-12-08 10:24 · 由「官网表单」自动建档</div>
+      <div class="lead-meta">
+        <div class="meta-item"><div class="k">负责人</div><div class="v" id="metaOwner">林知远 <small>招商一部</small></div></div>
+        <div class="meta-item"><div class="k">线索来源</div><div class="v" id="metaSource">官网表单 <small>落地页 A</small></div></div>
+        <div class="meta-item"><div class="k">距回收剩余</div><div class="v" id="metaRecycle">6 天 <small>12-17 18:00 未跟进回收</small></div></div>
+        <div class="meta-item"><div class="k">首次响应倒计时</div><div class="v countdown" id="metaCountdown">02:47:31</div></div>
+      </div>
+    </div>
+    <div class="head-actions">
+      <span class="tag tag-brand" id="statusTag">线索状态 · 跟进中</span>
+      <span class="tag" id="ownerTag">最近跟进 2026-12-11 09:12</span>
+    </div>
+  </section>
+
+  <section class="card stages" id="stageBar" aria-label="线索阶段进度条"></section>
+
+  <div class="layout">
+    <div class="col-main">
+      <section class="card" id="followCard">
+        <div class="card-hd">
+          <h2>跟进记录</h2><span class="sub" id="fuCount">共 2 条 · 倒序</span>
+          <div class="hd-right"><button class="btn btn-sm" id="fuToggle">收起新增表单</button></div>
+        </div>
+        <div id="fuEmpty" class="empty hidden">
+          <div class="ico">✎</div>
+          <h3>还没有跟进记录</h3>
+          <p>录入第 1 条跟进记录后，才能把线索推进到「已联系」。</p>
+          <button class="btn btn-primary btn-sm" id="fuEmptyCta">录入第一条跟进</button>
+        </div>
+        <ol class="follow-list" id="fuList"></ol>
+        <div id="fuFormWrap">
+          <div class="divider"></div>
+          <div class="card-hd" style="margin-bottom:10px"><h2 style="font-size:14px">新增跟进记录</h2><span class="sub">保存后立即生效，并参与阶段推进校验</span></div>
+          <div id="fuSaveErr" class="gate-hint blocked hidden" role="alert"><span class="ico">!</span><span id="fuSaveErrText"></span></div>
+          <form id="fuForm" novalidate>
+            <div class="form-grid">
+              <div class="field"><label for="fuWay">跟进方式<span class="req">*</span></label>
+                <select id="fuWay"><option>电话</option><option>微信</option><option>面谈</option><option>带看</option></select></div>
+              <div class="field"><label for="fuTime">跟进时间<span class="req">*</span></label><input type="datetime-local" id="fuTime" value="2026-12-11T15:30"></div>
+              <div class="field full"><label for="fuContent">跟进内容<span class="req">*</span></label><textarea id="fuContent" placeholder="记录沟通要点、客户关注点、异议与下一步动作"></textarea></div>
+              <div class="field"><label for="fuNext">下次跟进时间</label><input type="datetime-local" id="fuNext" value="2026-12-13T10:00"></div>
+              <div class="field"><label for="fuNextWay">下次方式</label><select id="fuNextWay"><option>电话</option><option>微信</option><option>面谈</option><option>带看</option></select></div>
+            </div>
+            <div class="form-foot"><button type="submit" class="btn btn-primary" id="fuSubmit">保存跟进记录</button><button type="button" class="btn" id="fuCancel">清空</button><span class="err" id="fuFormErr"></span></div>
+          </form>
+        </div>
+      </section>
+
+      <section class="card" id="viewingCard">
+        <div class="card-hd"><h2>带看安排</h2><span class="sub" id="viewingSub">本阶段关键动作</span><div class="hd-right" id="viewingTagBox"></div></div>
+        <div id="viewingEmpty" class="empty hidden">
+          <div class="ico">⌖</div>
+          <h3>带看未安排</h3>
+          <p>填写带看时间、意向房源与陪同人员后，才能推进到「已带看」；录入带看结果后才能推进到「报价中」。</p>
+          <button class="btn btn-primary btn-sm" id="viewingCta">安排带看</button>
+        </div>
+        <form id="viewingForm" novalidate>
+          <div class="viewing-grid">
+            <div class="field"><label for="vwTime">带看时间<span class="req">*</span></label><input type="datetime-local" id="vwTime" value="2026-12-12T14:00"></div>
+            <div class="field"><label for="vwProperty">意向房源<span class="req">*</span></label>
+              <select id="vwProperty"><option value="">请选择意向房源</option><option value="A3-1802">A 座 3 层 · 1802 · 128㎡ · 精装</option><option value="B1-0906">B 座 1 层 · 0906 · 96㎡ · 简装</option><option value="C2-2205">C 座 2 层 · 2205 · 210㎡ · 整层隔断</option><option value="A5-0601">A 座 5 层 · 0601 · 152㎡ · 带露台</option></select></div>
+            <div class="field"><label for="vwCompanion">陪同人员</label><input type="text" id="vwCompanion" value="周予安" placeholder="填写姓名，多人用顿号分隔"></div>
+            <div class="field"><label>带看结果</label>
+              <div class="radio-row" id="vwResultRow">
+                <label class="radio-pill"><input type="radio" name="vwResult" value="满意">满意</label>
+                <label class="radio-pill"><input type="radio" name="vwResult" value="一般">一般</label>
+                <label class="radio-pill"><input type="radio" name="vwResult" value="不满意">不满意</label>
+              </div></div>
+            <div class="field full"><label for="vwFeedback">带看反馈</label><textarea id="vwFeedback" placeholder="客户对房源的意见、关注点与异议"></textarea></div>
+          </div>
+          <div class="form-foot"><button type="submit" class="btn btn-primary" id="vwSubmit">保存带看信息</button><span class="err" id="vwErr"></span><span class="hint-soft" id="vwHint">带看结果保存后计为「带看完成」</span></div>
+        </form>
+      </section>
+    </div>
+
+    <aside class="col-side">
+      <section class="card" id="quoteCard">
+        <div class="card-hd"><h2>关联报价单</h2><span class="sub" id="quoteCount">2 张</span></div>
+        <table><thead><tr><th>报价编号</th><th>状态</th><th style="text-align:right">金额（元）</th></tr></thead><tbody id="quoteBody"></tbody></table>
+        <p class="hint-soft" id="quoteHint">金额以「元」显示，底层按「分」存整数。</p>
+      </section>
+      <section class="card" id="gateCard">
+        <div class="card-hd"><h2>阶段推进条件</h2><span class="sub">实时校验</span></div>
+        <ul class="gate-list" id="gateList"></ul>
+      </section>
+      <section class="card" id="infoCard">
+        <div class="card-hd"><h2>线索信息</h2><span class="sub">只读</span></div>
+        <div class="kv" id="infoKv"></div>
+      </section>
+    </aside>
+  </div>
+
+  <section class="card" id="actionBar" style="margin-top:16px">
+    <div class="card-hd" style="margin-bottom:10px"><h2>操作</h2><span class="sub" id="actionSub">按阶段与校验结果动态启用</span></div>
+    <div class="action-stack">
+      <button class="btn btn-primary" id="btnAdvance">推进阶段</button>
+      <span class="sep"></span>
+      <button class="btn btn-danger" id="btnInvalid">标记无效</button>
+      <button class="btn" id="btnPool">退回公海</button>
+      <button class="btn" id="btnMember">转为会员</button>
+      <span class="spacer"></span>
+      <span class="hint-soft" id="actionNote">线索未结算，操作将写入操作日志</span>
+    </div>
+    <div class="gate-hint" id="advanceHint"><span class="ico">!</span><span id="advanceHintText">占位</span></div>
+  </section>
+  <p class="foot-note">本原型仅用于交互评审：线索、房源、人员与金额均为虚构示例，不含任何真实企业或个人信息。</p>
+</main>
+
+<div class="loading-veil hidden" id="loadingVeil" role="status" aria-live="polite">
+  <div class="loading-box"><div class="spinner"></div><div><div style="font-weight:600">正在加载线索详情…</div><div style="color:#69707c;font-size:12px">GET /api/v1/sales/leads/LD-2026-0918</div><div class="skeleton" style="width:220px;margin-top:10px"></div><div class="skeleton" style="width:160px;margin-top:6px"></div></div></div>
+</div>
+
+<main class="page hidden" id="errorState">
+  <div class="err-page">
+    <span class="code" id="errCode">LEAD-DETAIL-5002</span>
+    <h2>线索详情加载失败</h2>
+    <p>服务暂时不可用，已自动记录本次请求。你可以重试，或返回线索池继续处理其他线索。</p>
+    <div class="err-detail" id="errDetail">request_id  REQ-7f3a91c2
+upstream     sales-lead-service 502
+hint         3 秒后重试；持续失败请带上 request_id 联系管理员</div>
+    <button class="btn btn-primary" id="errRetry">重新加载</button>
+    <button class="btn" id="errBack" style="margin-left:8px">返回线索池</button>
+  </div>
+</main>
+
+<div id="modalRoot" aria-hidden="true"></div>
+<div class="toasts" id="toastRoot" aria-live="polite"></div>
+<script>
+(function(){
+  "use strict";
+  var STAGES = ["新线索","已联系","已带看","报价中","已签约"];
+  var STATE_LABEL = {normal:"正常（已联系）",empty:"无跟进记录空态",viewing_none:"带看未安排",loading:"加载中",savefail:"保存失败",error:"页面报错"};
+  var WAY_CLASS = {"电话":"phone","微信":"wechat","面谈":"meet","带看":"show"};
+  var STAGE_TIME = ["12-08 10:24","12-11 09:20","","",""];
+  var REASONS = [
+    {code:"no_demand",label:"无需求",desc:"客户暂无场地或服务需求，长期无法推进"},
+    {code:"budget",label:"预算不符",desc:"报价高于客户预算，且无调整空间"},
+    {code:"competitor",label:"已选竞品",desc:"客户已与其他园区或服务商签约"},
+    {code:"unreachable",label:"联系不上",desc:"连续 3 次、间隔 48 小时无法取得联系"}
+  ];
+  var stateName = "normal";
+  var app = null;
+  var timer = null;
+  var saveFails = false;
+
+  function blankViewing(){ return {time:"",property:"",propertyLabel:"",companion:"",result:"",feedback:"",completed:false}; }
+
+  function baseData(){
+    return {
+      id:"LD-2026-0918", name:"青禾云创", owner:"林知远", dept:"招商一部",
+      source:"官网表单", sourceDetail:"落地页 A", stage:1, invalid:false,
+      recycle:"6 天", recycleNote:"12-17 18:00 未跟进回收",
+      firstResponseAt: Date.now() + (2*3600+47*60+31)*1000,
+      viewing: {time:"2026-12-12 14:00", property:"A3-1802", propertyLabel:"A 座 3 层 · 1802 · 128㎡ · 精装", companion:"周予安", result:"", feedback:"", completed:false},
+      followUps: [
+        {way:"电话", time:"2026-12-11 09:12", content:"首呼接通。客户为 12 人研发团队，计划 2027 年 1 月入驻，关注独立会议室数量与网络带宽；已约定 12 月 12 日下午现场看房。", next:"2026-12-13 10:00", nextWay:"微信"},
+        {way:"微信", time:"2026-12-10 16:40", content:"加微通过，发送 A/B 座户型图与报价区间，客户回复希望先现场看房再谈价格。", next:"2026-12-11 09:00", nextWay:"电话"}
+      ],
+      quotes: [
+        {no:"QT-2026-1208-01", status:"客户已确认", amountFen:1280000, created:"2026-12-10"},
+        {no:"QT-2026-1206-03", status:"已发出", amountFen:980000, created:"2026-12-08"}
+      ],
+      info: {"意向面积":"120–160㎡","入驻时间":"2027 年 1 月","需求要点":"独立会议室 2 间、千兆网络、可注册","线索评分":"86 分（A 级）","最近更新":"2026-12-11 09:20"}
+    };
+  }
+
+  function fmtYuan(fen){ var n = fen/100; return "¥ " + n.toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  function gates(){
+    var fu = app.followUps.length;
+    var v = app.viewing || blankViewing();
+    var sched = !!(v.time && v.property);
+    var done = !!(v.completed && v.result);
+    var quoteOk = app.quotes.some(function(q){ return q.status === "客户已确认"; });
+    return [
+      {target:1, label:"推进到「已联系」", cond:"至少 1 条跟进记录", ok: fu >= 1, reason:"未录入跟进记录：至少录入 1 条跟进记录后，才能推进到「已联系」"},
+      {target:2, label:"推进到「已带看」", cond:"带看已安排（时间 + 意向房源）", ok: sched, reason:"带看未安排：填写带看时间与意向房源后，才能推进到「已带看」"},
+      {target:3, label:"推进到「报价中」", cond:"带看已完成（已录入带看结果）", ok: done, reason:"带看未完成：录入带看结果（满意 / 一般 / 不满意）后，才能推进到「报价中」"},
+      {target:4, label:"推进到「已签约」", cond:"存在「客户已确认」的报价单", ok: quoteOk, reason:"无已确认报价：至少 1 张报价单状态为「客户已确认」后，才能推进到「已签约」"}
+    ];
+  }
+
+  function renderStageBar(){
+    var el = document.getElementById("stageBar");
+    el.innerHTML = STAGES.map(function(s, i){
+      var cls = "stage";
+      if (i < app.stage) cls += " done";
+      else if (i === app.stage) cls += (app.invalid ? " current invalid" : " current");
+      var status;
+      if (i < app.stage) status = "已完成" + (STAGE_TIME[i] ? " · " + STAGE_TIME[i] : "");
+      else if (i === app.stage) status = app.invalid ? "已标记无效" : "当前阶段";
+      else status = "未开始";
+      var dot = i < app.stage ? "✓" : String(i + 1);
+      return "<div class=\"" + cls + "\" data-stage=\"" + i + "\" data-stage-name=\"" + s + "\"" + (i === app.stage ? " aria-current=\"step\"" : "") + ">"
+        + "<div class=\"dot-row\"><div class=\"dot\">" + dot + "</div><div class=\"line\"></div></div>"
+        + "<div class=\"stage-name\">" + (i + 1) + " · " + s + "</div>"
+        + "<div class=\"stage-time\">" + status + "</div></div>";
+    }).join("");
+  }
+
+  function renderFollowUps(){
+    var list = document.getElementById("fuList");
+    var empty = document.getElementById("fuEmpty");
+    var count = document.getElementById("fuCount");
+    var items = app.followUps;
+    count.textContent = "共 " + items.length + " 条 · 倒序";
+    if (!items.length){
+      list.innerHTML = "";
+      empty.classList.remove("hidden");
+      return;
+    }
+    empty.classList.add("hidden");
+    list.innerHTML = items.map(function(f){
+      return "<li class=\"fu\" data-way=\"" + esc(f.way) + "\">"
+        + "<div class=\"way " + (WAY_CLASS[f.way] || "meet") + "\">" + esc(f.way) + "</div>"
+        + "<div class=\"body\">"
+        + "<div class=\"when\">" + esc(f.time) + (f.by ? "<span>· " + esc(f.by) + "</span>" : "") + "</div>"
+        + "<div class=\"content\">" + esc(f.content) + "</div>"
+        + "<span class=\"next\">下次跟进 " + (f.next ? esc(f.next) + " · " + esc(f.nextWay || "电话") : "暂不安排") + "</span>"
+        + "</div></li>";
+    }).join("");
+  }
+
+  function renderViewing(){
+    var v = app.viewing;
+    var empty = document.getElementById("viewingEmpty");
+    var form = document.getElementById("viewingForm");
+    var tagBox = document.getElementById("viewingTagBox");
+    var sub = document.getElementById("viewingSub");
+    var sched = !!(v.time && v.property);
+    document.getElementById("vwTime").value = v.time ? v.time.replace(" ", "T") : "2026-12-12T14:00";
+    document.getElementById("vwProperty").value = v.property || "";
+    document.getElementById("vwCompanion").value = v.companion || "";
+    document.getElementById("vwFeedback").value = v.feedback || "";
+    var radios = document.querySelectorAll("input[name=\"vwResult\"]");
+    for (var i = 0; i < radios.length; i++){ radios[i].checked = (radios[i].value === v.result); radios[i].closest(".radio-pill").classList.toggle("checked", radios[i].checked); }
+    document.getElementById("vwHint").textContent = v.completed ? "带看已完成，可推进到「报价中」" : "带看结果保存后计为「带看完成」";
+    if (!sched && !showViewingForm){
+      empty.classList.remove("hidden");
+      form.classList.add("hidden");
+      tagBox.innerHTML = "<span class=\"tag tag-warn\">带看未安排</span>";
+      sub.textContent = "尚未安排，本阶段关键动作";
+      return;
+    }
+    empty.classList.add("hidden");
+    form.classList.remove("hidden");
+    if (v.completed){ tagBox.innerHTML = "<span class=\"tag tag-ok\">带看已完成 · " + esc(v.result) + "</span>"; sub.textContent = "结果已录入"; }
+    else { tagBox.innerHTML = "<span class=\"tag tag-brand\">带看已安排</span>"; sub.textContent = "待录入带看结果"; }
+  }
+
+  function renderQuotes(){
+    var body = document.getElementById("quoteBody");
+    var count = document.getElementById("quoteCount");
+    count.textContent = app.quotes.length ? (app.quotes.length + " 张") : "暂无";
+    if (!app.quotes.length){
+      body.innerHTML = "<tr><td colspan=\"3\" style=\"color:#69707c;padding:18px 12px\">暂无关联报价单</td></tr>";
+      return;
+    }
+    var tagCls = {"客户已确认":"tag-ok","已发出":"tag-warn","草稿":"tag","已失效":"tag-danger"};
+    body.innerHTML = app.quotes.map(function(q){
+      return "<tr data-quote=\"" + esc(q.no) + "\"><td class=\"q-no\">" + esc(q.no) + "</td>"
+        + "<td><span class=\"tag " + (tagCls[q.status] || "tag") + "\">" + esc(q.status) + "</span></td>"
+        + "<td class=\"num\" style=\"text-align:right\">" + fmtYuan(q.amountFen) + "</td></tr>";
+    }).join("");
+  }
+
+  function renderGates(){
+    var g = gates();
+    document.getElementById("gateList").innerHTML = g.map(function(x){
+      return "<li><span class=\"mark " + (x.ok ? "ok" : "no") + "\">" + (x.ok ? "✓" : "✕") + "</span>"
+        + "<span class=\"txt\">" + x.label + "<span class=\"gate-why\"><br>" + (x.ok ? "条件已满足：" + x.cond : x.reason) + "</span></span></li>";
+    }).join("");
+  }
+
+  function renderActions(){
+    var g = gates();
+    var next = app.stage + 1;
+    var btn = document.getElementById("btnAdvance");
+    var hint = document.getElementById("advanceHint");
+    var hintText = document.getElementById("advanceHintText");
+    var gate = g.filter(function(x){ return x.target === next; })[0];
+    var blockedReason = "";
+    if (app.invalid){
+      btn.textContent = "推进阶段（线索已标记无效）";
+      btn.disabled = true;
+      blockedReason = "线索已标记无效，不能推进阶段；如需继续跟进请先撤销无效标记（原型未提供）。";
+    } else if (app.stage >= 4){
+      btn.textContent = "已到最终阶段";
+      btn.disabled = true;
+      blockedReason = "线索已处于「已签约」，没有可推进的下一阶段。";
+    } else {
+      btn.textContent = "推进到「" + STAGES[next] + "」";
+      btn.disabled = !gate.ok;
+      if (!gate.ok) blockedReason = gate.reason;
+    }
+    btn.setAttribute("aria-disabled", String(btn.disabled));
+    btn.dataset.targetStage = String(next);
+    if (blockedReason){
+      hint.classList.remove("hidden");
+      hint.classList.toggle("blocked", app.invalid || app.stage >= 4);
+      hintText.textContent = blockedReason;
+      btn.title = blockedReason;
+    } else {
+      hint.classList.add("hidden");
+      hintText.textContent = "";
+      btn.title = "";
+    }
+    var btnInv = document.getElementById("btnInvalid");
+    btnInv.disabled = !!app.invalid;
+    var btnMem = document.getElementById("btnMember");
+    var memOk = app.stage === 4 && !app.invalid;
+    btnMem.disabled = !memOk;
+    btnMem.title = memOk ? "已签约，可转为会员" : "仅「已签约」线索可转为会员";
+    document.getElementById("actionNote").textContent = memOk ? "已签约：可转为会员" : "转为会员仅在「已签约」后可点";
+    var st = document.getElementById("statusTag");
+    if (app.invalid){ st.className = "tag tag-danger"; st.textContent = "线索状态 · 已标记无效"; }
+    else { st.className = "tag tag-brand"; st.textContent = "线索状态 · " + (app.stage === 4 ? "已签约" : "跟进中"); }
+    document.getElementById("ownerTag").textContent = app.followUps.length ? ("最近跟进 " + app.followUps[0].time) : "尚无跟进记录";
+  }
+
+  function renderInfo(){
+    var kv = document.getElementById("infoKv");
+    var html = "";
+    for (var k in app.info){ if (Object.prototype.hasOwnProperty.call(app.info, k)) html += "<div class=\"k\">" + esc(k) + "</div><div>" + esc(app.info[k]) + "</div>"; }
+    kv.innerHTML = html;
+  }
+
+  function renderAll(){ renderStageBar(); renderFollowUps(); renderViewing(); renderQuotes(); renderGates(); renderActions(); renderInfo(); }
+
+  function toast(msg, kind){
+    var box = document.getElementById("toastRoot");
+    var t = document.createElement("div");
+    t.className = "toast " + (kind || "");
+    t.textContent = msg;
+    box.appendChild(t);
+    setTimeout(function(){ if (t.parentNode) t.parentNode.removeChild(t); }, 3200);
+  }
+
+  function closeModal(){
+    var root = document.getElementById("modalRoot");
+    root.className = ""; root.setAttribute("aria-hidden", "true"); root.innerHTML = "";
+  }
+
+  function openInvalidModal(){
+    var root = document.getElementById("modalRoot");
+    root.className = "open"; root.setAttribute("aria-hidden", "false");
+    var choices = REASONS.map(function(r){
+      return "<label class=\"reason\" data-code=\"" + r.code + "\"><input type=\"radio\" name=\"invReason\" value=\"" + r.code + "\">"
+        + "<span><div class=\"r-t\">" + r.label + "</div><div class=\"r-d\">" + r.desc + "</div></span></label>";
+    }).join("");
+    root.innerHTML = "<div class=\"modal-mask\" id=\"invMask\"><div class=\"modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"invTitle\" id=\"invModal\">"
+      + "<div class=\"modal-hd\" id=\"invTitle\">标记无效</div>"
+      + "<div class=\"modal-bd\"><p style=\"margin:0;color:#69707c\">标记无效后线索退出流转并进入无效池；<b>原因必选 1 项</b>，可在 30 天内撤销。</p>"
+      + "<div class=\"reason-list\" id=\"invReasons\">" + choices + "</div>"
+      + "<div class=\"field\"><label for=\"invNote\">补充说明</label><input type=\"text\" id=\"invNote\" placeholder=\"选填，最多 100 字\"></div>"
+      + "<div class=\"modal-err\" id=\"invErr\">请先选择无效原因（必选 1 项）</div></div>"
+      + "<div class=\"modal-ft\"><button class=\"btn\" id=\"invCancel\">取消</button><button class=\"btn btn-danger\" id=\"invOk\">确认标记无效</button></div></div></div>";
+    var modal = document.getElementById("invModal");
+    document.getElementById("invCancel").addEventListener("click", closeModal);
+    document.getElementById("invMask").addEventListener("click", function(e){ if (e.target.id === "invMask") closeModal(); });
+    var reasons = root.querySelectorAll(".reason");
+    for (var i = 0; i < reasons.length; i++){
+      reasons[i].addEventListener("click", function(){
+        var all = root.querySelectorAll(".reason");
+        for (var j = 0; j < all.length; j++) all[j].classList.remove("checked");
+        this.classList.add("checked");
+        this.querySelector("input").checked = true;
+        document.getElementById("invErr").classList.remove("show");
+      });
+    }
+    document.getElementById("invOk").addEventListener("click", function(){
+      var picked = root.querySelector("input[name=\"invReason\"]:checked");
+      if (!picked){
+        document.getElementById("invErr").classList.add("show");
+        modal.classList.remove("shake"); void modal.offsetWidth; modal.classList.add("shake");
+        return;
+      }
+      var label = "";
+      for (var k = 0; k < REASONS.length; k++) if (REASONS[k].code === picked.value) label = REASONS[k].label;
+      closeModal();
+      app.invalid = true;
+      renderAll();
+      toast("已标记无效：" + label, "err");
+    });
+  }
+
+  function openPoolModal(){
+    var root = document.getElementById("modalRoot");
+    root.className = "open"; root.setAttribute("aria-hidden", "false");
+    root.innerHTML = "<div class=\"modal-mask\" id=\"poolMask\"><div class=\"modal\" role=\"dialog\" aria-modal=\"true\" id=\"poolModal\">"
+      + "<div class=\"modal-hd\">退回公海</div>"
+      + "<div class=\"modal-bd\"><p style=\"margin:0 0 12px;color:#69707c\">退回后线索解除与你的绑定，其他招商同事可重新领取；请填写退回原因。</p>"
+      + "<div class=\"field\"><label for=\"poolReason\">退回原因<span class=\"req\">*</span></label><textarea id=\"poolReason\" placeholder=\"如：客户区域不符，已建议转介绍\"></textarea></div>"
+      + "<div class=\"modal-err\" id=\"poolErr\">请填写退回原因</div></div>"
+      + "<div class=\"modal-ft\"><button class=\"btn\" id=\"poolCancel\">取消</button><button class=\"btn btn-primary\" id=\"poolOk\">确认退回</button></div></div></div>";
+    document.getElementById("poolCancel").addEventListener("click", closeModal);
+    document.getElementById("poolMask").addEventListener("click", function(e){ if (e.target.id === "poolMask") closeModal(); });
+    document.getElementById("poolOk").addEventListener("click", function(){
+      var v = document.getElementById("poolReason").value.trim();
+      if (!v){ document.getElementById("poolErr").classList.add("show"); return; }
+      closeModal();
+      toast("已退回公海（原型不跳转）", "ok");
+    });
+  }
+
+  function showFollowError(msg){
+    var box = document.getElementById("fuSaveErr");
+    document.getElementById("fuSaveErrText").textContent = msg;
+    box.classList.remove("hidden");
+  }
+  function clearFollowError(){ document.getElementById("fuSaveErr").classList.add("hidden"); }
+
+  function submitFollow(){
+    var way = document.getElementById("fuWay").value;
+    var time = document.getElementById("fuTime").value;
+    var content = document.getElementById("fuContent").value.trim();
+    var next = document.getElementById("fuNext").value;
+    var nextWay = document.getElementById("fuNextWay").value;
+    var err = document.getElementById("fuFormErr");
+    if (!time || !content){ err.textContent = "请填写跟进时间与跟进内容"; return; }
+    err.textContent = "";
+    var btn = document.getElementById("fuSubmit");
+    btn.disabled = true; btn.textContent = "保存中…";
+    setTimeout(function(){
+      btn.disabled = false; btn.textContent = "保存跟进记录";
+      if (saveFails){
+        showFollowError("保存失败：网络超时（REQ-7f3a91c2），已保留输入内容，请重试。");
+        toast("保存失败：网络超时，请重试", "err");
+        return;
+      }
+      clearFollowError();
+      app.followUps.unshift({way:way, time:time.replace("T", " "), content:content, next:next ? next.replace("T", " ") : "", nextWay:nextWay, by:"林知远"});
+      document.getElementById("fuContent").value = "";
+      renderAll();
+      toast("跟进记录已保存", "ok");
+    }, 420);
+  }
+
+  function submitViewing(){
+    var time = document.getElementById("vwTime").value;
+    var prop = document.getElementById("vwProperty").value;
+    var propText = prop ? document.getElementById("vwProperty").selectedOptions[0].textContent : "";
+    var comp = document.getElementById("vwCompanion").value.trim();
+    var fb = document.getElementById("vwFeedback").value.trim();
+    var picked = document.querySelector("input[name=\"vwResult\"]:checked");
+    var err = document.getElementById("vwErr");
+    if (!time || !prop){ err.textContent = "请填写带看时间并选择意向房源"; return; }
+    err.textContent = "";
+    app.viewing = {time: time.replace("T", " "), property: prop, propertyLabel: propText, companion: comp, result: picked ? picked.value : app.viewing.result, feedback: fb, completed: !!(picked ? picked.value : app.viewing.result)};
+    renderAll();
+    toast(app.viewing.completed ? "带看信息已保存，带看完成" : "带看已安排，待录入结果", "ok");
+  }
+
+  function pad(n){ return (n < 10 ? "0" : "") + n; }
+  function tick(){
+    var el = document.getElementById("metaCountdown");
+    if (!el) return;
+    var ms = app.firstResponseAt - Date.now();
+    if (ms < 0) ms = 0;
+    var s = Math.floor(ms / 1000);
+    el.textContent = pad(Math.floor(s / 3600)) + ":" + pad(Math.floor((s % 3600) / 60)) + ":" + pad(s % 60);
+    el.classList.toggle("warn", ms < 3 * 3600 * 1000 && ms >= 3600 * 1000);
+    el.classList.toggle("danger", ms < 3600 * 1000);
+  }
+
+  function applyState(name){
+    stateName = name;
+    app = baseData();
+    saveFails = (name === "savefail");
+    showViewingForm = false;
+    if (name === "empty"){
+      app.stage = 0; app.followUps = []; app.viewing = blankViewing(); app.quotes = [];
+      app.info["最近更新"] = "尚无跟进";
+    } else if (name === "viewing_none"){
+      app.stage = 1; app.viewing = blankViewing();
+    }
+    document.getElementById("pageRoot").classList.toggle("hidden", name === "error");
+    document.getElementById("errorState").classList.toggle("hidden", name !== "error");
+    document.getElementById("loadingVeil").classList.toggle("hidden", name !== "loading");
+    document.getElementById("pageRoot").setAttribute("aria-busy", name === "loading" ? "true" : "false");
+    var btns = document.querySelectorAll(".sb-btn");
+    for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", String(btns[i].dataset.state === name));
+    document.getElementById("sbNow").textContent = "当前：" + STATE_LABEL[name];
+    renderAll();
+    if (name === "savefail"){
+      document.getElementById("fuWay").value = "微信";
+      document.getElementById("fuTime").value = "2026-12-11T15:30";
+      document.getElementById("fuContent").value = "客户追问 A 座 1802 的免租期与物业费口径，需与运营确认后回复；顺手补一条会议纪要。";
+      document.getElementById("fuNext").value = "2026-12-13T10:00";
+      showFollowError("保存失败：网络超时（REQ-7f3a91c2），已保留输入内容，请重试。");
+    }
+    if (name !== "error" && name !== "loading"){
+      try { history.replaceState(null, "", "?state=" + name); } catch (e) {}
+    }
+    tick();
+  }
+
+  function bind(){
+    var btns = document.querySelectorAll(".sb-btn");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].addEventListener("click", function(){ applyState(this.dataset.state); });
+    }
+    document.getElementById("fuForm").addEventListener("submit", function(e){ e.preventDefault(); submitFollow(); });
+    document.getElementById("fuCancel").addEventListener("click", function(){
+      document.getElementById("fuContent").value = "";
+      document.getElementById("fuFormErr").textContent = "";
+      clearFollowError();
+    });
+    document.getElementById("fuToggle").addEventListener("click", function(){
+      var wrap = document.getElementById("fuFormWrap");
+      var hidden = wrap.classList.toggle("hidden");
+      this.textContent = hidden ? "展开新增表单" : "收起新增表单";
+    });
+    document.getElementById("fuEmptyCta").addEventListener("click", function(){
+      document.getElementById("fuContent").focus();
+      toast("请录入第 1 条跟进记录", "");
+    });
+    document.getElementById("viewingForm").addEventListener("submit", function(e){ e.preventDefault(); submitViewing(); });
+    document.getElementById("viewingCta").addEventListener("click", function(){
+      showViewingForm = true;
+      renderViewing();
+      document.getElementById("vwTime").focus();
+    });
+    var rrow = document.getElementById("vwResultRow");
+    rrow.addEventListener("change", function(){
+      var pills = rrow.querySelectorAll(".radio-pill");
+      for (var j = 0; j < pills.length; j++) pills[j].classList.toggle("checked", pills[j].querySelector("input").checked);
+    });
+    document.getElementById("btnAdvance").addEventListener("click", function(){
+      if (this.disabled) return;
+      var next = app.stage + 1;
+      var gate = gates().filter(function(x){ return x.target === next; })[0];
+      if (!gate || !gate.ok){ renderActions(); return; }
+      app.stage = next;
+      renderAll();
+      toast("阶段已推进到「" + STAGES[next] + "」", "ok");
+    });
+    document.getElementById("btnInvalid").addEventListener("click", function(){ if (!this.disabled) openInvalidModal(); });
+    document.getElementById("btnPool").addEventListener("click", openPoolModal);
+    document.getElementById("btnMember").addEventListener("click", function(){
+      if (this.disabled) return;
+      toast("已转为会员，并开通会员空间账号（原型演示）", "ok");
+    });
+    document.getElementById("errRetry").addEventListener("click", function(){
+      applyState("normal");
+      toast("已重新加载线索详情", "ok");
+    });
+    document.getElementById("errBack").addEventListener("click", function(){ toast("返回线索池（原型不跳转）", ""); });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeModal(); });
+  }
+
+  window.__prototype = {
+    get state(){ return stateName; },
+    get stage(){ return app.stage; },
+    get stageName(){ return STAGES[app.stage]; },
+    get invalid(){ return app.invalid; },
+    get followUpCount(){ return app.followUps.length; },
+    gates: function(){ return gates(); }
+  };
+
+  var showViewingForm = false;
+  function boot(){
+    var q = null;
+    try { q = new URLSearchParams(location.search).get("state"); } catch (e) {}
+    bind();
+    applyState(STATE_LABEL[q] ? q : "normal");
+    timer = setInterval(tick, 1000);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
+</script>
+</body>
+</html>

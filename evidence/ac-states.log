@@ -1,0 +1,21 @@
+AC=AC1 ITEM=阶段数量 EXPECT=5 ACTUAL=5 PASS=1 EVIDENCE=evidence/AC1-progress-bar.png
+AC=AC1 ITEM=当前阶段 EXPECT=已联系 ACTUAL=已联系 PASS=1 EVIDENCE=evidence/AC1-progress-bar.png
+AC=AC1 ITEM=当前阶段高亮色 EXPECT=rgb(0, 82, 217) ACTUAL=rgb(0, 82, 217) PASS=1 EVIDENCE=evidence/AC1-progress-bar.png
+AC=AC2 ITEM=推进按钮文案 EXPECT=推进到「已联系」 ACTUAL=推进到「已联系」 PASS=1 EVIDENCE=evidence/AC2-disabled-advance.png
+AC=AC2 ITEM=推进按钮置灰 EXPECT=true ACTUAL=true PASS=1 EVIDENCE=evidence/AC2-disabled-advance.png
+AC=AC2 ITEM=置灰原因 EXPECT=未录入跟进记录：至少录入 1 条跟进记录后，才能推进到「已联系」 ACTUAL=未录入跟进记录：至少录入 1 条跟进记录后，才能推进到「已联系」 PASS=1 EVIDENCE=evidence/AC2-disabled-advance.png
+AC=AC2 ITEM=补录后按钮可点 EXPECT=true ACTUAL=true PASS=1 EVIDENCE=evidence/tests.log
+AC=AC2 ITEM=补录后阶段 EXPECT=已联系 ACTUAL=已联系 PASS=1 EVIDENCE=evidence/tests.log
+AC=R1 ITEM=未完成带看时推进报价中 EXPECT=置灰 ACTUAL=置灰 PASS=1 EVIDENCE=evidence/AC4-b-viewing-unscheduled.png
+AC=R1 ITEM=置灰原因 EXPECT=带看未完成：录入带看结果（满意 / 一般 / 不满意）后，才能推进到「报价中」 ACTUAL=带看未完成：录入带看结果（满意 / 一般 / 不满意）后，才能推进到「报价中」 PASS=1 EVIDENCE=evidence/AC4-b-viewing-unscheduled.png
+AC=AC3 ITEM=无效原因数量 EXPECT=4 ACTUAL=4 PASS=1 EVIDENCE=evidence/AC3-a-invalid-reasons.png
+AC=AC3 ITEM=未选择时拦截 EXPECT=true ACTUAL=true PASS=1 EVIDENCE=evidence/AC3-b-required-error.png
+AC=AC3 ITEM=未选择时未生效 EXPECT=false ACTUAL=false PASS=1 EVIDENCE=evidence/AC3-b-required-error.png
+AC=AC3 ITEM=选择后生效 EXPECT=线索状态 · 已标记无效 ACTUAL=线索状态 · 已标记无效 PASS=1 EVIDENCE=evidence/AC3-c-marked-invalid.png
+AC=R2 ITEM=未签约时转为会员 EXPECT=置灰 ACTUAL=置灰 PASS=1 EVIDENCE=evidence/AC1-progress-bar.png
+AC=R2 ITEM=已签约后转为会员 EXPECT=可点 ACTUAL=可点 PASS=1 EVIDENCE=evidence/tests.log
+AC=AC4 ITEM=无跟进记录空态 EXPECT=空态块可见且列表 0 条 ACTUAL=空态块可见，列表 0 条 PASS=1 EVIDENCE=evidence/AC4-a-empty-followups.png
+AC=AC4 ITEM=带看未安排 EXPECT=空态卡片可见、表单隐藏 ACTUAL=空态卡片可见，表单隐藏 PASS=1 EVIDENCE=evidence/AC4-b-viewing-unscheduled.png
+AC=AC4 ITEM=保存失败 EXPECT=错误条可见且列表不新增 ACTUAL=错误条可见，保存前后均为 2 条 PASS=1 EVIDENCE=evidence/AC4-c-save-failure.png
+AC=AC4 ITEM=加载中状态 EXPECT=加载遮罩可见、aria-busy=true ACTUAL=遮罩可见，aria-busy=true PASS=1 EVIDENCE=evidence/tests.log
+AC=AC4 ITEM=报错状态 EXPECT=错误页可见并可重试恢复 ACTUAL=错误页可见，重试后回到正常页 PASS=1 EVIDENCE=evidence/tests.log
